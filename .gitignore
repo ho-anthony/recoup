@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+.kotlin/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+*.swp
+*~
+
+# Local config (SDK paths, secrets)
+local.properties
+
+# Kotlin/JS & Node
+kotlin-js-store/
+node_modules/
+
+# Xcode / iOS
+iosApp/iosApp.xcodeproj/xcuserdata/
+iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
+iosApp/DerivedData/
+*.xcarchive
+*.ipa
+
+# Firebase local emulators
+firebase/.firebase/
+firebase/firestore-debug.log
+firebase/ui-debug.log
