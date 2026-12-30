@@ -109,3 +109,10 @@ actual fun currentLocalDate(): LocalDate =
 
 actual fun currentTimeMillis(): Long =
     Clock.System.now().toEpochMilliseconds()
+
+actual suspend fun requestGoogleIdToken(): Result<String> =
+    Result.failure(
+        UnsupportedOperationException(
+            "Native Google Sign-In isn't wired on Android yet — please use Email/Password or continue as Guest.",
+        ),
+    )

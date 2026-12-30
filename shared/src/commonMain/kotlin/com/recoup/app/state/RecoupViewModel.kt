@@ -159,14 +159,22 @@ class RecoupViewModel(
     override fun signInWithGoogle(idToken: String?) {
         updateNav { it.copy(authError = null) }
         scope.launch {
+            val resolvedToken = if (idToken == null && isFirebaseConfigured) {
+                com.recoup.app.platform.requestGoogleIdToken().getOrElse { err ->
+                    updateNav { it.copy(authError = err.message ?: "Google Sign-In failed.") }
+                    return@launch
+                }
+            } else {
+                idToken
+            }
             val wasGuest = authRepository.currentUser?.isGuest == true
             val result = if (wasGuest) {
                 authRepository.upgradeGuestWithGoogle(
-                    googleIdToken = idToken,
+                    googleIdToken = resolvedToken,
                     portfolioRepository = portfolioRepository,
                 )
             } else {
-                authRepository.signInWithGoogle(googleIdToken = idToken).onSuccess { user ->
+                authRepository.signInWithGoogle(googleIdToken = resolvedToken).onSuccess { user ->
                     portfolioRepository.loadForUser(user)
                 }
             }

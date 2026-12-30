@@ -11,11 +11,38 @@
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #0B1120;
-            color: #F8FAFC;
+            background-color: #F7F5F0;
+            color: #1F2B3D;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
     </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBHgcEmkemZ80EwRNtjFYk65j4WelUL-yI",
+            authDomain: "dark-sonar-p3zd3.firebaseapp.com",
+            projectId: "dark-sonar-p3zd3",
+            storageBucket: "dark-sonar-p3zd3.firebasestorage.app",
+            messagingSenderId: "891094541287",
+            appId: "1:891094541287:web:c3fc01ebebec8cd4a95342"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+
+        window.__recoupGoogleSignIn = async function () {
+            const result = await signInWithPopup(auth, provider);
+            const credential = GoogleAuthProvider.credentialFromResult(result);
+            if (!credential || !credential.idToken) {
+                throw new Error("Could not retrieve Google ID token from sign-in popup.");
+            }
+            return credential.idToken;
+        };
+    </script>
     <script src="skiko.js"></script>
 </head>
 <body>

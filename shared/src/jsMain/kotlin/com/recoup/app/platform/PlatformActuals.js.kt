@@ -2,6 +2,7 @@ package com.recoup.app.platform
 
 import kotlinx.browser.document
 import kotlinx.browser.window
+import kotlinx.coroutines.await
 import kotlinx.datetime.LocalDate
 import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.url.URL
@@ -104,3 +105,24 @@ actual fun currentLocalDate(): LocalDate {
 }
 
 actual fun currentTimeMillis(): Long = Date.now().toLong()
+
+actual suspend fun requestGoogleIdToken(): Result<String> = try {
+    val promise = js("window.__recoupGoogleSignIn ? window.__recoupGoogleSignIn() : Promise.reject(new Error('Google Sign-In is still loading. Please try again.'))")
+        .unsafeCast<kotlin.js.Promise<String>>()
+    val token = promise.await()
+    if (token.isBlank()) {
+        Result.failure(Exception("Google Sign-In did not return an ID token."))
+    } else {
+        Result.success(token)
+    }
+} catch (t: Throwable) {
+    val msg = t.message.orEmpty()
+    val friendly = when {
+        "popup-closed-by-user" in msg -> "Google Sign-In popup was closed."
+        "popup-blocked" in msg -> "Popup was blocked by your browser. Please allow popups for this site."
+        "unauthorized-domain" in msg -> "This domain is not yet authorized for Google Sign-In. Wait ~60s and reload."
+        msg.isNotBlank() -> msg
+        else -> "Google Sign-In failed. Please try again."
+    }
+    Result.failure(Exception(friendly, t))
+}

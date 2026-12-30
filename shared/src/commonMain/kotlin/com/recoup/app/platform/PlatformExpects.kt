@@ -65,3 +65,9 @@ expect fun createPlatformFileExporter(): PlatformFileExporter
 expect fun currentLocalDate(): LocalDate
 
 expect fun currentTimeMillis(): Long
+
+/**
+ * Triggers the platform-native Google Sign-In flow (e.g., Firebase JS popup on Web)
+ * and returns a Google OAuth ID token suitable for Firebase `accounts:signInWithIdp`.
+ */
+expect suspend fun requestGoogleIdToken(): Result<String>
