@@ -23,6 +23,7 @@ internal val RecoupFirebaseJson: Json = Json {
 data class FirebaseConfig(
     val apiKey: String = "",
     val projectId: String = "",
+    val firestoreDatabaseId: String = DEFAULT_DATABASE_ID,
     val authBaseUrl: String = DEFAULT_AUTH_BASE_URL,
     val tokenBaseUrl: String = DEFAULT_TOKEN_BASE_URL,
     val firestoreBaseUrl: String = DEFAULT_FIRESTORE_BASE_URL,
@@ -38,9 +39,10 @@ data class FirebaseConfig(
         get() = tokenBaseUrl.trimEnd('/')
 
     internal val firestoreDocumentsBaseUrl: String
-        get() = "${firestoreBaseUrl.trimEnd('/')}/projects/$projectId/databases/(default)/documents"
+        get() = "${firestoreBaseUrl.trimEnd('/')}/projects/$projectId/databases/$firestoreDatabaseId/documents"
 
     companion object {
+        const val DEFAULT_DATABASE_ID: String = "(default)"
         const val DEFAULT_AUTH_BASE_URL: String = "https://identitytoolkit.googleapis.com/v1"
         const val DEFAULT_TOKEN_BASE_URL: String = "https://securetoken.googleapis.com/v1"
         const val DEFAULT_FIRESTORE_BASE_URL: String = "https://firestore.googleapis.com/v1"
@@ -49,6 +51,13 @@ data class FirebaseConfig(
         val Unconfigured: FirebaseConfig = FirebaseConfig(
             apiKey = "",
             projectId = "",
+        )
+
+        /** Live Recoup Firebase project (Starter Tier: dark-sonar-p3zd3 / recoup-db). */
+        val RecoupLive: FirebaseConfig = FirebaseConfig(
+            apiKey = "AIzaSyBHgcEmkemZ80EwRNtjFYk65j4WelUL-yI",
+            projectId = "dark-sonar-p3zd3",
+            firestoreDatabaseId = "recoup-db",
         )
 
         /**

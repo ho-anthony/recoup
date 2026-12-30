@@ -79,7 +79,7 @@ import com.recoup.app.ui.theme.RecoupTheme
  */
 @Composable
 fun App(
-    firebaseConfig: FirebaseConfig = FirebaseConfig.Unconfigured,
+    firebaseConfig: FirebaseConfig = FirebaseConfig.RecoupLive,
     onDarkThemeChanged: ((Boolean) -> Unit)? = null,
     registerBackHandler: ((() -> Boolean) -> Unit)? = null,
 ) {

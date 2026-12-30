@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyBHgcEmkemZ80EwRNtjFYk65j4WelUL-yI",
+  "appId": "1:891094541287:web:c3fc01ebebec8cd4a95342",
+  "authDomain": "dark-sonar-p3zd3.firebaseapp.com",
+  "messagingSenderId": "891094541287",
+  "projectId": "dark-sonar-p3zd3",
+  "projectNumber": "891094541287",
+  "storageBucket": "dark-sonar-p3zd3.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "recoup-db"
+}
